@@ -66,8 +66,8 @@ python -m src.train
 ## CLI Example
 
 ```bash
-python -m src.cli train --disable-mlflow
-python -m src.cli train --c 0.5 --max-iter 300
+python -m src.cli --disable-mlflow
+python -m src.cli --c 0.5 --max-iter 300
 ```
 
 ## Hydra Overrides
