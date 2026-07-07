@@ -1,0 +1,32 @@
+__pycache__/
+.venv/
+mlruns/
+*.joblib
+.pytest_cache/
+outputs/
+
+# Python caches and build artifacts
+*.py[cod]
+*$py.class
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Notebook and IDE artifacts
+.ipynb_checkpoints/
+.idea/
+.vscode/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env
+.env.*
+!.env.example

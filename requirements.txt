@@ -1,0 +1,9 @@
+scikit-learn
+pandas
+mlflow
+hydra-core
+typer
+pytest
+ruff
+black
+matplotlib

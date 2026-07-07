@@ -1,0 +1,23 @@
+model: logistic_regression
+random_state: 42
+test_size: 0.2
+enable_mlflow: true
+experiment_name: ${oc.env:MLFLOW_EXPERIMENT_NAME,iris-workshop}
+mlflow_tracking_uri: ${oc.env:MLFLOW_TRACKING_URI,""}
+
+logistic_regression:
+  c: 1.0
+  max_iter: 200
+  solver: lbfgs
+  multi_class: auto
+
+knn:
+  n_neighbors: 5
+
+svm:
+  c: 1.0
+  kernel: rbf
+
+random_forest:
+  n_estimators: 200
+  max_depth: null

@@ -1,0 +1,5 @@
+services:
+ mlflow:
+  image: ghcr.io/mlflow/mlflow
+ trainer:
+  build: .

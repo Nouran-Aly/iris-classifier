@@ -1,0 +1,24 @@
+stages:
+  - lint
+  - test
+
+default:
+  image: python:3.12
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt
+  cache:
+    key: "$CI_COMMIT_REF_SLUG"
+    paths:
+      - .cache/pip
+
+lint:
+  stage: lint
+  script:
+    - ruff check .
+    - black --check .
+
+test:
+  stage: test
+  script:
+    - pytest -q
