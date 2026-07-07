@@ -44,7 +44,6 @@ MODEL_BUILDERS: dict[
     str, Callable[[Mapping[str, Any]], tuple[Pipeline, dict[str, Any]]]
 ] = {
     "logistic_regression": _build_logistic_regression,
-    
 }
 
 

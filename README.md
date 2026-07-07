@@ -134,6 +134,69 @@ Then run training as usual:
 python -m src.train
 ```
 
+## Push Results to MLflow
+
+Yes, this should be in the README so participants can follow a standard workflow.
+
+Minimal flow:
+
+1. Configure MLflow server endpoint and experiment name.
+2. Configure authentication variables (if your server requires auth).
+3. Configure CA trust when using private/self-signed certificates.
+4. Run training with MLflow enabled (enabled by default).
+5. Open MLflow UI and confirm a new run was created.
+
+PowerShell example:
+
+```powershell
+$env:MLFLOW_TRACKING_URI="https://mlflow.talaatharb.net"
+$env:MLFLOW_EXPERIMENT_NAME="iris-workshop"
+# Optional auth (if required by your server)
+# $env:MLFLOW_TRACKING_USERNAME="<username>"
+# $env:MLFLOW_TRACKING_PASSWORD="<password>"
+# Optional private CA bundle
+# $env:REQUESTS_CA_BUNDLE="C:\path\to\company-ca-bundle.pem"
+
+python -m src.train
+```
+
+Command Prompt example:
+
+```cmd
+set MLFLOW_TRACKING_URI=https://mlflow.talaatharb.net
+set MLFLOW_EXPERIMENT_NAME=iris-workshop
+REM Optional auth
+REM set MLFLOW_TRACKING_USERNAME=<username>
+REM set MLFLOW_TRACKING_PASSWORD=<password>
+REM Optional private CA bundle
+REM set REQUESTS_CA_BUNDLE=C:\path\to\company-ca-bundle.pem
+
+python -m src.train
+```
+
+macOS/Linux example:
+
+```bash
+export MLFLOW_TRACKING_URI="https://mlflow.talaatharb.net"
+export MLFLOW_EXPERIMENT_NAME="iris-workshop"
+# Optional auth
+# export MLFLOW_TRACKING_USERNAME="<username>"
+# export MLFLOW_TRACKING_PASSWORD="<password>"
+# Optional private CA bundle
+# export REQUESTS_CA_BUNDLE="/path/to/company-ca-bundle.pem"
+
+python -m src.train
+```
+
+Expected result:
+
+- Training prints model and metrics.
+- A new run appears in the configured MLflow experiment.
+
+Tip:
+
+- To run locally without logging, use: `python -m src.train enable_mlflow=false`.
+
 ### Authentication Secrets (Do Not Commit)
 
 Use only environment variables for credentials/tokens. Typical options:
